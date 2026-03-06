@@ -1,0 +1,15 @@
+*.db
+*.db-journal
+uploads/
+config.yaml
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+bin/
+tmp/
+.env
+.DS_Store

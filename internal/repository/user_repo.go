@@ -1,0 +1,38 @@
+package repository
+
+import (
+	"github.com/Kohaku233/kohaku_backend_go/internal/database"
+	"github.com/Kohaku233/kohaku_backend_go/internal/model"
+)
+
+type UserRepository struct{}
+
+func NewUserRepository() *UserRepository {
+	return &UserRepository{}
+}
+
+func (r *UserRepository) Create(user *model.User) error {
+	return database.DB.Create(user).Error
+}
+
+func (r *UserRepository) FindByID(id uint) (*model.User, error) {
+	var user model.User
+	err := database.DB.First(&user, id).Error
+	return &user, err
+}
+
+func (r *UserRepository) FindByUsername(username string) (*model.User, error) {
+	var user model.User
+	err := database.DB.Where("username = ?", username).First(&user).Error
+	return &user, err
+}
+
+func (r *UserRepository) FindByEmail(email string) (*model.User, error) {
+	var user model.User
+	err := database.DB.Where("email = ?", email).First(&user).Error
+	return &user, err
+}
+
+func (r *UserRepository) Update(user *model.User) error {
+	return database.DB.Save(user).Error
+}

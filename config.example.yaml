@@ -1,0 +1,15 @@
+server:
+  port: ":8080"
+  mode: "debug"  # debug / release
+
+database:
+  driver: "sqlite"
+  dsn: "kohaku.db"
+
+jwt:
+  secret: "change-this-to-a-random-secret-key"
+  expire_hour: 72
+
+upload:
+  max_size: 10  # MB
+  save_path: "./uploads"
